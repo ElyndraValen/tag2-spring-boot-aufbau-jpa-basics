@@ -12,5 +12,5 @@ public interface PersonRepository extends JpaRepository<Person, Long> {
     // Spring Data JPA generiert die Implementierung automatisch!
 
     // Custom Query Methods (Optional)
-    public Optional<Person> findByEmail(String email);
+    Optional<Person> findByEmail(String email);
 }
