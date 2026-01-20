@@ -12,37 +12,41 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 import net.datafaker.Faker;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class PersonService {
 
     // private List<Person> listPerson;
     private final PersonRepository personRepository;
     private final MyPersonRepository mypersonRepository;
 
-    @Autowired
-    public PersonService(PersonRepository personRepository, MyPersonRepository mpr) {
-        this.personRepository = personRepository;
-        this.mypersonRepository = mpr;
-        //listPerson = new ArrayList<>();
-    }
+//    @Autowired
+//    public PersonService(PersonRepository personRepository, MyPersonRepository mpr) {
+//        this.personRepository = personRepository;
+//        this.mypersonRepository = mpr;
+//        //listPerson = new ArrayList<>();
+//    }
 
     // Alle Personen abrufen
     public List<Person> getAllPersons() {
-        Faker f = new Faker(new Locale("de"));
-        if (personRepository.findAll().size() == 0) {
+        Faker f = new Faker(Locale.GERMAN);
+        if (personRepository.count() == 0) {
             for (int i = 0; i < 100; i++) {
                 Person p = new Person(f.name().firstName(), f.name().lastName());
                 p.setEmail(p.getFirstname() + "." + p.getLastname() + "@" + f.internet().domainName() + f.internet().domainSuffix());
                 Address a=new Address(f.address().streetName(), f.address().cityName(), f.address().zipCode(), f.address().country());
                 p.setAddress(a);
-                mypersonRepository.save(p);
+                personRepository.save(p);
                 //listPerson.add(p);
             }
         }
-        return personRepository.findAll();
+        List<Person> lp=(List<Person>) personRepository.findAll();
+        
+        return lp;
     }
 
     // Person by ID abrufen
@@ -52,6 +56,7 @@ public class PersonService {
 
     // Person erstellen
     public Person createPerson(Person person) {
+       
         // Hier könnte Business-Logik stehen
         // z.B. Email-Duplikat-Check, Validierung, etc.
         return personRepository.save(person);

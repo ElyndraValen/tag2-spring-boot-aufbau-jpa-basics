@@ -9,17 +9,20 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import lombok.Data;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/persons")
+@RequiredArgsConstructor
 public class PersonController {
 
     private final PersonService personService;
 
-    @Autowired
-    public PersonController(PersonService personService) {
-        this.personService = personService;
-    }
+//    @Autowired
+//    public PersonController(PersonService personService) {
+//        this.personService = personService;
+//    }
 
     // GET /api/persons - Alle Personen abrufen
     @GetMapping
